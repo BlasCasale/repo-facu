@@ -18,27 +18,16 @@ public class ClienteDeCorreo {
 	}
 
 	public int getCantidadEmails() {
-		int cantidad = 0;
-
-		for (Carpeta carpeta : carpetas) {
-			cantidad += carpeta.getSize();
-		}
-
-		return cantidad;
+		return carpetas.stream().mapToInt(Carpeta::getCantidadEmails).sum();
 	}
 
 	public int espacioOcupado() {
-		int tamañoTotal = 0;
-
-		for (Carpeta carpeta : carpetas) {
-			tamañoTotal += carpeta.calcularTamañoTotal();
-		}
-
-		return tamañoTotal;
+		return carpetas.stream().mapToInt(Carpeta::calcularTamañoTotal).sum();
 	}
 
 	public Email buscar(String string) {
 		return carpetas.stream().map(carpeta -> carpeta.buscarEmail(string)).filter(email -> email != null).findFirst()
 				.orElse(null);
 	}
+	
 }
